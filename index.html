@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>明星投票（本地演示）</title>
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0;font-family:system-ui}
+    body{max-width:600px;margin:2rem auto;padding:0 1rem}
+    .card{border:1px solid #eee;border-radius:12px;padding:1rem;margin:1rem 0}
+    .btn{padding:0.6rem 1.2rem;border:none;border-radius:8px;background:#f44336;color:white;cursor:pointer}
+    .result{margin-top:1rem}
+    .bar{height:12px;background:#eee;border-radius:6px;margin:0.5rem 0}
+    .fill{height:100%;background:#f44336;border-radius:6px}
+  </style>
+</head>
+<body>
+  <h1>明星投票（本地演示）</h1>
+  <p style="color:#666;margin:0.5rem 0 1rem"></p>
+
+  <div id="stars">
+    <div class="card">
+      <h3>陆鹏</h3>
+      <button class="btn" onclick="vote('a')">投TA一票</button>
+      <div class="result">票数：<span id="a">0</span></div>
+      <div class="bar"><div class="fill" id="a-bar" style="width:0%"></div></div>
+    </div>
+    <div class="card">
+      <h3>王者</h3>
+      <button class="btn" onclick="vote('b')">投TA一票</button>
+      <div class="result">票数：<span id="b">0</span></div>
+      <div class="bar"><div class="fill" id="b-bar" style="width:0%"></div></div>
+    </div>
+    <div class="card">
+      <h3>马文杰</h3>
+      <button class="btn" onclick="vote('c')">投TA一票</button>
+      <div class="result">票数：<span id="c">0</span></div>
+      <div class="bar"><div class="fill" id="c-bar" style="width:0%"></div></div>
+    </div>
+  </div>
+
+  <script>
+    // 本地存储票数
+    let votes = JSON.parse(localStorage.getItem('starVotes')) || {a:0, b:0, c:0};
+    updateUI();
+
+    function vote(id) {
+      votes[id]++;
+      localStorage.setItem('starVotes', JSON.stringify(votes));
+      updateUI();
+    }
+
+    function updateUI() {
+      let total = votes.a + votes.b + votes.c;
+      document.getElementById('a').textContent = votes.a;
+      document.getElementById('b').textContent = votes.b;
+      document.getElementById('c').textContent = votes.c;
+      document.getElementById('a-bar').style.width = total ? (votes.a/total*100)+'%' : '0%';
+      document.getElementById('b-bar').style.width = total ? (votes.b/total*100)+'%' : '0%';
+      document.getElementById('c-bar').style.width = total ? (votes.c/total*100)+'%' : '0%';
+    }
+  </script>
+</body>
+</html>
